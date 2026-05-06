@@ -1,13 +1,14 @@
 package com.andregarcia.kinalapp.service;
 
-import com.andregarcia.kinalapp.entity.Cliente;
-import com.andregarcia.kinalapp.repository.ClienteRepository;
+import java.util.List;
+import java.util.Optional;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
-import java.util.Optional;
+import com.andregarcia.kinalapp.entity.Cliente;
+import com.andregarcia.kinalapp.repository.ClienteRepository;
 
 /*
  * Anotacion que registra un Bean como un Bean de Spring
@@ -68,7 +69,7 @@ public class ClienteService implements IClienteService{
             // si no existe se lanza una exepcion (error controlado)
 
         }
-        cliente.setDPICliente(dpi);
+        cliente.setDpiCliente(dpi);
         // Asegurarnos que el dpi del objeto coincida con el de la URL
         //Por seguridad usamos el dpi de la URL y no el que viene en el JSON
         validarCliente(cliente);
@@ -107,7 +108,7 @@ public class ClienteService implements IClienteService{
          * Validaciones del negocio: Este metodo se hara privado porque
          * es algo interno del servicio
          */
-        if(cliente.getDPICliente() == null || cliente.getDPICliente().trim().isEmpty()){
+        if(cliente.getDpiCliente() == null || cliente.getDpiCliente().trim().isEmpty()){
             //si el DPI es null o esta vacio después de quitar espacios
             //lanza una execepcion con un mensaje
             throw new IllegalArgumentException("El DPI es un dato obligatorio.");
@@ -121,5 +122,4 @@ public class ClienteService implements IClienteService{
             new IllegalArgumentException("El apellido es un dato obligatorio.");
         }
     }
-
 }

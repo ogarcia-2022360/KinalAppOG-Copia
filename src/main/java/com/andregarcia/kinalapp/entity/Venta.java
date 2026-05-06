@@ -1,8 +1,10 @@
 package com.andregarcia.kinalapp.entity;
 
+import java.time.LocalDateTime;
+import java.util.Date;
 import jakarta.persistence.*;
 
-import java.util.Date;
+import com.fasterxml.jackson.annotation.JsonFormat;
 
 @Entity
 @Table(name = "ventas")
@@ -10,68 +12,50 @@ import java.util.Date;
 public class Venta {
 @Id
 @Column (name = "codigo_venta")
-private int codigoVenta;
-@Column
-private Date fechaVenta;
+private Integer codigoVenta;
+
+@JsonFormat(pattern="yyyy-MM-dd'T'HH:mm:ss")
+private LocalDateTime fechaVenta;
+
 @Column
 private Double total;
+
 @Column
-private int estado;
+private Integer estado;
+
 @ManyToOne
-@JoinColumn (name = "clientes_dpi_usuario")
-    private String dpiCliente;
+@JoinColumn (name = "dpi_cliente")
+private Cliente cliente;
+
+@ManyToOne
 @JoinColumn (name = "codigo_usuario")
-    private String codigoUsuario;
+    private Usuario usuario;
 
     public Venta() {
     }
 
-    public Venta(String codigoUsuario, int codigoVenta, String dpiCliente, int estado, Date fechaVenta, Double total) {
-        this.codigoUsuario = codigoUsuario;
+    public Venta(Integer codigoVenta, LocalDateTime fechaVenta, Double total, Integer estado, Cliente cliente, Usuario usuario) {
         this.codigoVenta = codigoVenta;
-        this.dpiCliente = dpiCliente;
-        this.estado = estado;
         this.fechaVenta = fechaVenta;
         this.total = total;
+        this.estado = estado;
+        this.cliente = cliente;
+        this.usuario = usuario;
     }
 
-    public String getCodigoUsuario() {
-        return codigoUsuario;
-    }
-
-    public void setCodigoUsuario(String codigoUsuario) {
-        this.codigoUsuario = codigoUsuario;
-    }
-
-    public int getCodigoVenta() {
+    public Integer getCodigoVenta() {
         return codigoVenta;
     }
 
-    public void setCodigoVenta(int codigoVenta) {
+    public void setCodigoVenta(Integer codigoVenta) {
         this.codigoVenta = codigoVenta;
     }
 
-    public String getDpiCliente() {
-        return dpiCliente;
-    }
-
-    public void setDpiCliente(String dpiCliente) {
-        this.dpiCliente = dpiCliente;
-    }
-
-    public int getEstado() {
-        return estado;
-    }
-
-    public void setEstado(int estado) {
-        this.estado = estado;
-    }
-
-    public Date getFechaVenta() {
+    public LocalDateTime getFechaVenta() {
         return fechaVenta;
     }
 
-    public void setFechaVenta(Date fechaVenta) {
+    public void setFechaVenta(LocalDateTime fechaVenta) {
         this.fechaVenta = fechaVenta;
     }
 
@@ -81,6 +65,30 @@ private int estado;
 
     public void setTotal(Double total) {
         this.total = total;
+    }
+
+    public Integer getEstado() {
+        return estado;
+    }
+
+    public void setEstado(Integer estado) {
+        this.estado = estado;
+    }
+
+    public Cliente getCliente() {
+        return cliente;
+    }
+
+    public void setCliente(Cliente cliente) {
+        this.cliente = cliente;
+    }
+
+    public Usuario getUsuario() {
+        return usuario;
+    }
+
+    public void setUsuario(Usuario usuario) {
+        this.usuario = usuario;
     }
 }
 
